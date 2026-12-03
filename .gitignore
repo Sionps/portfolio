@@ -54,3 +54,5 @@ yarn.lock
 *.local
 *.tmp
 *.temp
+.vercel
+.env*
