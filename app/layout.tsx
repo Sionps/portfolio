@@ -1,43 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jb" });
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-sg" });
+const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "v0 App",
-  description: "Created with v0",
-  generator: "v0.app",
-  icons: {
-    icon: [
-      {
-        url: "/placeholder-logo.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/placeholder-logo.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/placeholder-logo.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/placeholder-logo.png",
-  },
+  title: "Siwakon Hongwiangjan — Backend & DevOps",
+  description: "Backend & DevSecOps-focused developer. Bun/Elysia, Go, Docker, GitHub Actions.",
+  icons: { icon: "/icon.svg" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning className={`${mono.variable} ${display.variable} ${sans.variable}`}>
       <body className="font-sans antialiased">
-        {children}
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>
